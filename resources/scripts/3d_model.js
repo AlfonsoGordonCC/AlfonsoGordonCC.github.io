@@ -186,6 +186,89 @@ function main() {
 			};
 
 		},
+
+		'landRover': (elem) => {
+
+			const { scene, camera, controls } = makeScene(elem);
+
+			// Iluminación
+			scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.5));
+
+			const pivot = new THREE.Group();
+			scene.add(pivot);
+
+			const mtlLoader = new MTLLoader();
+
+			mtlLoader.setPath('resources/3d_models/');
+
+			mtlLoader.load(
+				'Defender_AlfonsoGordon.mtl',
+				(materials) => {
+
+					// Preparar materiales
+					materials.preload();
+
+					const objLoader = new OBJLoader();
+					objLoader.setMaterials(materials);
+					objLoader.setPath('resources/3d_models/');
+
+					objLoader.load(
+						'Defender_AlfonsoGordon.obj',
+						(model) => {
+
+							// Calcular dimensiones y centro
+							const box = new THREE.Box3().setFromObject(model);
+							const size = box.getSize(new THREE.Vector3());
+							const center = box.getCenter(new THREE.Vector3());
+
+							// Escalar para ajustarlo a una caja de 1.7 unidades
+							const scale = 1.7 / Math.max(
+								size.x,
+								size.y,
+								size.z
+							);
+
+							model.scale.setScalar(scale);
+
+							// Centrar el modelo en el origen
+							model.position.copy(center).multiplyScalar(-scale);
+
+							// Activar sombras
+							model.traverse((object) => {
+								if (object.isMesh) {
+									object.castShadow = true;
+									object.receiveShadow = true;
+								}
+							});
+
+							pivot.add(model);
+
+						},
+						undefined,
+						(err) => console.error('Could not load OBJ:', err)
+					);
+
+				},
+				undefined,
+				(err) => console.error('Could not load MTL:', err)
+			);
+
+			return (time, rect) => {
+
+				pivot.rotation.y = time * 0.1;
+
+				camera.aspect = rect.width / rect.height;
+				camera.updateProjectionMatrix();
+
+				controls.handleResize();
+				controls.update();
+
+				renderer.render(scene, camera);
+
+			};
+
+		},
+
 	};
 
 	document.querySelectorAll('[data-diagram]').forEach((elem) => {
