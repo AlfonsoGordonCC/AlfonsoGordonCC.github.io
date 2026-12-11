@@ -72,9 +72,9 @@
 		<count>5</count>
 		<item_version>0</item_version>
 		<item>1</item>
-		<item>10</item>
+		<item>9</item>
 		<item>1</item>
-		<item>31</item>
+		<item>32</item>
 		<item>31</item>
 	</v2>
 </e>
@@ -311,7 +311,7 @@
 			<m_reporter>3</m_reporter>
 		</Exception>
 		<m_fileName>
-			<strData>E:\##_ONEDRIVE_CEU_##\OneDrive - Fundación Universitaria San Pablo CEU\Documentos\3ds Max 2027\export\TempMaterialX\Metales.mtlx</strData>
+			<strData>E:\##_ONEDRIVE_CEU_##\OneDrive - Fundación Universitaria San Pablo CEU\Documentos\3ds Max 2027\export\TempMaterialX\Goma.mtlx</strData>
 		</m_fileName>
 		<m_errCode>1</m_errCode>
 	</m_exception>
@@ -324,7 +324,7 @@
 			<m_reporter>3</m_reporter>
 		</Exception>
 		<m_fileName>
-			<strData>E:\##_ONEDRIVE_CEU_##\OneDrive - Fundación Universitaria San Pablo CEU\Documentos\3ds Max 2027\export\TempMaterialX\Goma.mtlx</strData>
+			<strData>E:\##_ONEDRIVE_CEU_##\OneDrive - Fundación Universitaria San Pablo CEU\Documentos\3ds Max 2027\export\TempMaterialX\Metales.mtlx</strData>
 		</m_fileName>
 		<m_errCode>1</m_errCode>
 	</m_exception>
@@ -809,7 +809,7 @@
 				<strData>false</strData>
 			</item>
 			<item>
-				<strData>2.17</strData>
+				<strData>2.40</strData>
 			</item>
 			<item>
 				<strData>99</strData>
